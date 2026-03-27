@@ -1,0 +1,42 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix : <http://example.org/mi-esquema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Ontología local
+
+:Estudiante a rdfs:Class ;
+    rdfs:subClassOf foaf:Person ;
+    rdfs:label "Estudiante"@es ;
+    rdfs:comment "Persona que estudia en una institución educativa"@es .
+
+:estudiaEn a rdf:Property ;
+    rdfs:domain :Estudiante ;
+    rdfs:range foaf:Organization ;
+    rdfs:label "estudia en"@es ;
+    rdfs:comment "Indica la universidad o institución donde estudia una persona"@es .
+
+# Recurso personal
+
+:aragreVnaitsabeS a :Estudiante ;
+    foaf:name "Sebastián Vergara" ;
+    foaf:mbox <mailto:st.vergarag@gmail.com> ;
+    foaf:img <https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_oCt77l-KpR0oxoP5hJTgy7n0Fgj6YAzL6g&s> ;
+    foaf:homepage <https://github.com/Vergaraaa1> ;
+    :estudiaEn <http://www.wikidata.org/entity/Q232141> ;
+    foaf:knows :BenitoFuentes ;
+    foaf:knows :AgusVicho .
+
+:BenitoFuentes a :Estudiante ;
+    foaf:name "Benito Fuentes" ;
+    foaf:mbox <mailto:benitofuentessilvag@gmail.com> ;
+    foaf:img <https://www.reddit.com/r/Jujutsufolk/comments/1hjtqhv/considering_we_did_a_question_on_yujos_reveal/?tl=es-es> ;
+    foaf:homepage <https://github.com/blvckvenom> ;
+    :estudiaEn <http://www.wikidata.org/entity/Q232141> ;
+    foaf:knows :aragreVnaitsabeS ;
+    foaf:knows :AgusVicho .
+
+# Compañeros
+
+:AgusVicho a :Estudiante ;
+    foaf:name "Agustin Vicente Gonzales Thiele" .
